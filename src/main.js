@@ -550,10 +550,10 @@ async function handleFormSubmission(e) {
 
     const hCaptcha = form.querySelector('textarea[name=h-captcha-response]');
 
-    if (/*!hCaptcha || */(hCaptcha && !hCaptcha.value)) {
-        showNotification("Please fill out captcha field before submitting form", "warning");
-        return
-    }
+    // if (/*!hCaptcha || */(hCaptcha && !hCaptcha.value)) {
+    //     showNotification("Please fill out captcha field before submitting form", "warning");
+    //     return
+    // }
 
     // Validate all fields
     const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
