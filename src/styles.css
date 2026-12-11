@@ -1114,10 +1114,12 @@ section {
 }
 
 /* =========== 6.5 Blog Preview Section =========== */
-.blog-preview {
+section.blog-preview {
     background-color: oklch(from var(--gray-900) .18 c h / 1);
     border-top: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
+    /*scroll-margin-top: -20px !important;*/
+    padding: var(--spacing-xl) 0;
 }
 
 .blog-preview-grid {
