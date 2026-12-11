@@ -23,7 +23,7 @@ Data model (lives in blog.html, not here):
 ==============================================
 */
 
-import { animate, inView, stagger } from 'motion';
+import { animate, inView } from 'motion';
 import {
     initializeNavigation,
     initializeScrollEffects,
@@ -317,15 +317,29 @@ function initializeBlog() {
         randomEntry.disabled = getRandomPool().length === 0;
     }
 
+    // ---------- Reveal (single mechanism: Motion inView, one-shot) ----------
+    function revealElement(element, delay = 0) {
+        if (reduceMotion || !element || element.dataset.revealed === 'true') return;
+        element.dataset.revealed = 'true';
+        inView(element, () => {
+            animate(element, { opacity: [0, 1], y: [18, 0] }, {
+                duration: 0.55,
+                delay,
+                easing: [0.22, 1, 0.36, 1]
+            });
+        }, { margin: '0px 0px -60px 0px' });
+    }
+
     function animateVisibleEntries() {
-        // Small staggered fade-in for the entries currently in view.
+        // Stagger only the entries that are visible now and haven't been revealed.
         if (reduceMotion) return;
 
-        const visible = allEntries.filter(entry => !entry.hidden);
-        visible.forEach((entry, index) => {
+        const fresh = allEntries.filter(entry => !entry.hidden && entry.dataset.revealed !== 'true');
+        fresh.forEach((entry, index) => {
+            entry.dataset.revealed = 'true';
             animate(entry, { opacity: [0, 1], y: [10, 0] }, {
-                duration: 0.3,
-                delay: Math.min(index * 0.035, 0.25),
+                duration: 0.32,
+                delay: Math.min(index * 0.035, 0.22),
                 easing: [0.22, 1, 0.36, 1]
             });
         });
@@ -541,18 +555,19 @@ function initializeBlog() {
     // ---------- Entrance + scroll reveals ----------
     if (!reduceMotion) {
         // Hero/terminal get a one-time intro animation on load.
-        const heroItems = document.querySelectorAll('.blog-intro > *');
-        const terminal = document.querySelector('.recent-terminal');
-
-        if (heroItems.length) {
-            animate(heroItems, { opacity: [0, 1], y: [18, 0] }, {
+        const heroItems = Array.from(document.querySelectorAll('.blog-intro > *'));
+        heroItems.forEach((item, index) => {
+            item.dataset.revealed = 'true';
+            animate(item, { opacity: [0, 1], y: [18, 0] }, {
                 duration: 0.7,
-                delay: stagger(0.08),
+                delay: index * 0.08,
                 easing: [0.22, 1, 0.36, 1]
             });
-        }
+        });
 
+        const terminal = document.querySelector('.recent-terminal');
         if (terminal) {
+            terminal.dataset.revealed = 'true';
             animate(terminal, { opacity: [0, 1], y: [24, 0] }, {
                 duration: 0.8,
                 delay: 0.18,
@@ -560,15 +575,8 @@ function initializeBlog() {
             });
         }
 
-        // Other marked elements reveal as they scroll into view.
-        document.querySelectorAll('.reveal').forEach(element => {
-            inView(element, () => {
-                animate(element, { opacity: [0, 1], y: [22, 0] }, {
-                    duration: 0.55,
-                    easing: [0.22, 1, 0.36, 1]
-                });
-            }, { margin: '0px 0px -60px 0px' });
-        });
+        // Reveal remaining sections (toolbar, sidebar cards, etc.) once on scroll.
+        document.querySelectorAll('.reveal:not([data-entry])').forEach((element) => revealElement(element));
     }
 
     // ---------- Initialize ----------

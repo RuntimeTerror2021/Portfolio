@@ -634,55 +634,52 @@ async function handleFormSubmission(e) {
 
 }
 
-// =========== 7. Intersection Observer for Animations ===========
+// =========== 7. Scroll reveal (single mechanism: IO + CSS transition) ===========
 function initializeScrollAnimations() {
-    // Elements to animate on scroll
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll('*[class^=\'delay\'], *[class*=\' delay\']').forEach((element) => {
-        var elClassStr = element.classList.toString();
-        var delayScalar = parseInt(elClassStr.substring(elClassStr.indexOf("delay") + 6))
-
-        element.style.animationDelay = delayScalar * 0.1 + "s";
-    })
-
-    const animateElements = document.querySelectorAll(
-        '.section-header, .about-content, .skill-category, ' +
-        '.testimonial-card, .contact-content, .capability-list li, ' +
-        '.blog-preview-card'
-    );
-
-    // Intersection Observer options
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    // Create observer
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('scroll-animate', 'in-view');
-
-                // Add staggered animation for grid items
-                if (entry.target.parentElement.classList.contains('testimonials-grid') ||
-                    entry.target.parentElement.classList.contains('skills-grid')) {
-
-                    const siblings = Array.from(entry.target.parentElement.children);
-                    const index = siblings.indexOf(entry.target);
-                    entry.target.style.animationDelay = `${index * 0.1}s`;
-                }
-
-                // Unobserve after animation
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Observe all elements
-    animateElements.forEach(element => {
-        element.classList.add('scroll-animate');
-        observer.observe(element);
+    // Hero uses CSS keyframe entrance classes; convert delay-* to animation delay.
+    document.querySelectorAll('[class*="delay"]').forEach((element) => {
+        const match = element.className.match(/\bdelay-(\d+)\b/);
+        if (match) element.style.animationDelay = `${Number(match[1]) * 0.1}s`;
     });
+
+    if (reduceMotion) {
+        document.querySelectorAll('.scroll-animate').forEach((el) => el.classList.add('in-view'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeReveal(elements) {
+        elements.forEach((el) => {
+            if (el.dataset.revealReady === 'true') return;
+            el.dataset.revealReady = 'true';
+            el.classList.add('scroll-animate');
+
+            // Subtle stagger for grid children (transition-delay, not animation-delay).
+            const parent = el.parentElement;
+            if (parent && (parent.classList.contains('testimonials-grid') || parent.classList.contains('skills-grid'))) {
+                const index = Array.prototype.indexOf.call(parent.children, el);
+                if (index > 0) el.style.transitionDelay = `${Math.min(index * 0.08, 0.32)}s`;
+            }
+
+            observer.observe(el);
+        });
+    }
+
+    observeReveal(document.querySelectorAll(
+        '.section-header, .about-content, .skill-category, .testimonial-card, .contact-content, .capability-list li'
+    ));
+
+    // Expose for async content (blog preview cards render after fetch).
+    window.__observeReveal = observeReveal;
 }
 
 // =========== 8. Utility Functions ===========
@@ -840,14 +837,12 @@ async function initializeBlogPreview() {
         container.innerHTML = entries.map((entry) => renderBlogPreviewCard(entry)).join('');
         initializeMediaSlots();
 
-        container.querySelectorAll('.blog-preview-card').forEach((card, index) => {
-            card.classList.add('scroll-animate');
-            // If the observer already ran, make sure cards become visible.
-            requestAnimationFrame(() => {
-                card.classList.add('in-view');
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-        });
+        const cards = Array.from(container.querySelectorAll('.blog-preview-card'));
+        if (typeof window.__observeReveal === 'function') {
+            window.__observeReveal(cards);
+        } else {
+            cards.forEach((card) => card.classList.add('in-view'));
+        }
     } catch (error) {
         // Keep the static fallback link to the blog.
         console.warn('Blog preview unavailable:', error);

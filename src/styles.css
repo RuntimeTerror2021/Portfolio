@@ -1556,7 +1556,7 @@ section.blog-preview {
 }
 
 .projects .projects-track:has(.is-active) .project-card:not(.is-active) {
-    opacity: 0.8;
+    /*opacity: 0.8;*/
 }
 
 .projects .projects-track:has(.is-active) .project-card:not(.is-active):hover {
@@ -2574,14 +2574,15 @@ section.blog-preview {
     animation: slideInRight 0.6s ease-out forwards;
 }
 
-/* Scroll animations */
+/* Scroll reveal (landing page). Compositor-friendly only to avoid jank. */
 .scroll-animate {
     opacity: 0;
-    -webkit-transform: translateY(30px);
-    -ms-transform: translateY(30px);
-    transform: translateY(30px);
-    -webkit-transition: all 0.6s ease-out;
-    filter: blur(5px);
+    -webkit-transform: translateY(18px);
+    -ms-transform: translateY(18px);
+    transform: translateY(18px);
+    -webkit-transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
 }
 
 .scroll-animate.in-view {
@@ -2589,7 +2590,6 @@ section.blog-preview {
     -webkit-transform: translateY(0);
     -ms-transform: translateY(0);
     transform: translateY(0);
-    filter: blur(0);
 }
 
 /* =========== 14. Responsive Design =========== */
