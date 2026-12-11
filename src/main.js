@@ -48,6 +48,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeAccessibility();
     initializeMediaSlots();
     initializeBlogPreview();
+
+    loadServiceSelection();
 });
 
 // Navigation and scroll chrome live in site.js so every page shares them.
@@ -992,8 +994,6 @@ document.addEventListener('click', function(e) {
 const serviceLinks = document.querySelectorAll("footer .footer-section.services li a")
 const subjDrop = document.getElementById('subject')
 
-
-
 serviceLinks.forEach(link => {
     link.addEventListener('click', function(e) {
         subjDrop.value = this.getAttribute('data-target');
@@ -1003,5 +1003,9 @@ serviceLinks.forEach(link => {
 
 
 
-
-
+function loadServiceSelection() {
+    if (localStorage.serviceSel) {
+        console.log('Service selection loaded:', localStorage.serviceSel);
+        subjDrop.value = localStorage.serviceSel;
+    }
+}

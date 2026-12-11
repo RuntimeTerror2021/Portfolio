@@ -222,3 +222,12 @@ function slugify(value) {
         .replace(/-+/g, '-')
         .replace(/^-|-$/g, '');
 }
+
+const serviceLinks = document.querySelectorAll("footer .footer-section.services li a")
+// const subjDrop = document.getElementById('subject')
+
+serviceLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        localStorage.serviceSel = this.getAttribute('data-target');
+    })
+})
