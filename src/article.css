@@ -27,7 +27,7 @@
 
 .reading-progress span {
     display: block;
-    width: var(--progress, 0%);
+    width: var(--primary-light, 0%);
     height: 100%;
     background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
     box-shadow: 0 0 12px rgba(173, 210, 246, 0.45);
@@ -72,12 +72,13 @@
 
 .article-hero-media {
     margin: 0;
+    margin-top: var(--spacing-xl);
     min-width: 0;
 }
 
 .article-hero-image-frame {
-    aspect-ratio: 4 / 5;
-    min-height: 320px;
+    aspect-ratio: 9 / 6;
+    /*min-height: 320px;*/
     overflow: hidden;
     border: 1px solid var(--article-line);
     border-radius: var(--radius-2xl);
