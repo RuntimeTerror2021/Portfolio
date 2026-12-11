@@ -2,22 +2,29 @@
 
 TABLE OF CONTENTS:
 1. DOM Content Loaded Event
-2. Navigation & Mobile Menu
-3. Scroll Effects & Animations
-3.5 Projects Sticky Scroller
-4. Hero Section Effects
-5. Skills Animation
-6. Form Handling & Validation
-7. Smooth Scrolling
-8. Intersection Observer
-9. Back to Top Button
-10. Utility Functions
+2. Projects Sticky Scroller
+3. Hero Section Effects
+4. Skills Animation
+5. Form Handling & Validation
+6. Intersection Observer
+7. Utility Functions
+
+Shared navigation, scroll chrome, and accessibility helpers live in
+site.js and are imported at the top of this file.
 ==============================================
 */
 
 import { app as firebase, analytics } from './firebase-config.js';
 import { logEvent } from 'firebase/analytics';
 import { animate, inView, scroll, stagger } from 'motion';
+import {
+    initializeNavigation,
+    initializeScrollEffects,
+    initializeSmoothScrolling,
+    initializeBackToTop,
+    initializeAccessibility,
+    initializeMediaSlots
+} from './site.js';
 
 
 
@@ -39,122 +46,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeScrollAnimations();
     initializeBackToTop();
     initializeAccessibility();
+    initializeMediaSlots();
+    initializeBlogPreview();
 });
 
-// =========== 2. Navigation & Mobile Menu ===========
-function initializeNavigation() {
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navClose = document.getElementById('navClose');
-    const navOverlay = document.getElementById('navOverlay');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const navbar = document.getElementById('navbar');
+// Navigation and scroll chrome live in site.js so every page shares them.
 
-    function closeMenu() {
-        if (!hamburger || !navMenu) return;
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        if (navOverlay) navOverlay.classList.remove('active');
-        document.body.classList.remove('no-scroll');
-        hamburger.setAttribute('aria-expanded', 'false');
-    }
-
-    function openMenu() {
-        if (!hamburger || !navMenu) return;
-        hamburger.classList.add('active');
-        navMenu.classList.add('active');
-        if (navOverlay) navOverlay.classList.add('active');
-        document.body.classList.add('no-scroll');
-        hamburger.setAttribute('aria-expanded', 'true');
-        if (navClose) navClose.focus();
-    }
-
-    // Mobile menu toggle functionality
-    if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function() {
-            if (hamburger.classList.contains('active')) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        });
-
-        // Close mobile menu when clicking any link inside the drawer
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-
-        // Close mobile menu via the drawer's close button
-        if (navClose) {
-            navClose.addEventListener('click', closeMenu);
-        }
-
-        // Close mobile menu when clicking the scrim backdrop
-        if (navOverlay) {
-            navOverlay.addEventListener('click', closeMenu);
-        }
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                closeMenu();
-            }
-        });
-    }
-
-    // Active navigation link highlighting
-    function updateActiveNavLink() {
-        const sections = document.querySelectorAll('section[id]');
-        const scrollPosition = window.scrollY + 100;
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            const sectionId = section.getAttribute('id');
-            const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navLinks.forEach(link => link.classList.remove('active'));
-                if (correspondingLink) {
-                    correspondingLink.classList.add('active');
-                }
-            }
-        });
-    }
-
-    // Update active link on scroll
-    window.addEventListener('scroll', updateActiveNavLink);
-}
-
-// =========== 3. Scroll Effects & Animations ===========
-function initializeScrollEffects() {
-    const navbar = document.getElementById('navbar');
-    let lastScrollTop = 0;
-
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-        // // Add scrolled class to navbar for styling
-        // if (scrollTop > 50) {
-        //     navbar.classList.add('scrolled');
-        // } else {
-        //     navbar.classList.remove('scrolled');
-        // }
-
-        // Hide/show navbar on scroll (optional enhancement)
-        if (scrollTop > lastScrollTop && scrollTop > 250) {
-            // Scrolling down
-            navbar.style.transform = 'translateY(-200%)';
-        } else {
-            // Scrolling up
-            navbar.style.transform = 'translateY(0)';
-        }
-
-        lastScrollTop = scrollTop;
-    });
-}
-
-// =========== 3.5 Projects Sticky Scroller ===========
+// =========== 2. Projects Sticky Scroller ===========
 function initializeProjectsScroller() {
     const scroller = document.querySelector('[data-projects-scroller]');
     const sticky = document.querySelector('[data-projects-sticky]');
@@ -435,14 +333,14 @@ function initializeHeroEffects() {
 
         counters.forEach(counter => {
             const target = parseInt(counter.getAttribute('data-target'));
-            const increment = target / 100;
+            const increment = 1;
             let current = 0;
 
             const updateCounter = () => {
                 if (current < target) {
                     current += increment;
                     counter.textContent = Math.ceil(current);
-                    setTimeout(updateCounter, 20);
+                    setTimeout(updateCounter, 100);
                 } else {
                     counter.textContent = target;
                 }
@@ -465,17 +363,21 @@ function createCodeRain() {
     if (!codeRain) return;
 
     const characters = '01';
-    const columns = Math.floor(window.innerWidth / 20);
+    const columnWidth = 20;
+    let columnCount = 0;
+    let resizeTimer = null;
 
-    for (let i = 0; i < columns; i++) {
+    const makeDrop = (columnIndex) => {
         const drop = document.createElement('div');
+        const rand = Math.random() * 5 + 3;
         drop.style.position = 'absolute';
-        drop.style.left = i * 20 + 'px';
+        drop.style.left = (columnIndex * columnWidth) + 'px';
         drop.style.color = 'var(--primary-light)';
         drop.style.fontSize = '14px';
         drop.style.fontFamily = 'monospace';
-        drop.style.opacity = '0.12';
-        drop.style.animation = `fall ${Math.random() * 5 + 3}s linear infinite`;
+        drop.style.opacity = '0.32';
+        drop.style.animation = `fall ${rand}s linear infinite`;
+        drop.style.filter = `blur(${(rand - 3) / 1.45}px)`;
         // drop.style.animationDelay = Math.random() * 2 + 's';
 
         // Create falling text
@@ -484,10 +386,37 @@ function createCodeRain() {
             text += characters[Math.floor(Math.random() * characters.length)] + '<br>';
         }
         drop.innerHTML = text;
+        return drop;
+    };
 
+    const renderColumns = () => {
+        const width = codeRain.clientWidth || window.innerWidth;
+        const nextCount = Math.floor(width / columnWidth);
 
-        codeRain.appendChild(drop);
-    }
+        // Add only the missing columns so existing drops keep their animation.
+        for (let i = columnCount; i < nextCount; i++) {
+            codeRain.appendChild(makeDrop(i));
+        }
+
+        // If the viewport shrank, remove extra columns from the end.
+        if (nextCount < columnCount) {
+            const drops = Array.from(codeRain.children);
+            for (let i = drops.length - 1; i >= nextCount; i--) {
+                drops[i].remove();
+            }
+        }
+
+        columnCount = nextCount;
+    };
+
+    renderColumns();
+
+    // Re-check after resize settles so the new width gets filled without
+    // restarting the drops that are already animating.
+    window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(renderColumns, 150);
+    });
 
     // Add CSS animation for falling effect
     if (!document.querySelector('#code-rain-styles')) {
@@ -500,6 +429,18 @@ function createCodeRain() {
             }
         `;
         document.head.appendChild(style);
+    }
+
+    // Pause the rain when the hero is off-screen to avoid wasting work.
+    const hero = document.getElementById('home') || codeRain.closest('.hero') || codeRain;
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                codeRain.classList.toggle('is-paused', !entry.isIntersecting);
+            });
+        }, { threshold: 0 });
+
+        observer.observe(hero);
     }
 }
 
@@ -691,28 +632,7 @@ async function handleFormSubmission(e) {
 
 }
 
-// =========== 7. Smooth Scrolling ===========
-function initializeSmoothScrolling() {
-    // Smooth scrolling for all anchor links
-    document.addEventListener('click', function(e) {
-        const target = e.target.closest('a[href^="#"]');
-        if (target) {
-            e.preventDefault();
-            const targetId = target.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        }
-    });
-}
-
-// =========== 8. Intersection Observer for Animations ===========
+// =========== 7. Intersection Observer for Animations ===========
 function initializeScrollAnimations() {
     // Elements to animate on scroll
 
@@ -725,7 +645,8 @@ function initializeScrollAnimations() {
 
     const animateElements = document.querySelectorAll(
         '.section-header, .about-content, .skill-category, ' +
-        '.testimonial-card, .contact-content, .capability-list li'
+        '.testimonial-card, .contact-content, .capability-list li, ' +
+        '.blog-preview-card'
     );
 
     // Intersection Observer options
@@ -762,31 +683,7 @@ function initializeScrollAnimations() {
     });
 }
 
-// =========== 9. Back to Top Button ===========
-function initializeBackToTop() {
-    const backToTopButton = document.getElementById('backToTop');
-
-    if (backToTopButton) {
-        // Show/hide button based on scroll position
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 300) {
-                backToTopButton.classList.add('visible');
-            } else {
-                backToTopButton.classList.remove('visible');
-            }
-        });
-
-        // Scroll to top when clicked
-        backToTopButton.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    }
-}
-
-// =========== 10. Utility Functions ===========
+// =========== 8. Utility Functions ===========
 function showNotification(message, type = 'info') {
     // Create notification element
     const notification = document.createElement('div');
@@ -906,46 +803,115 @@ function announceToScreenReader(message) {
     }, 1000);
 }
 
-function initializeAccessibility() {
-    // Add skip links functionality
-    const skipLink = document.querySelector('.skip-link');
-    if (skipLink) {
-        skipLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.focus();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
+// =========== 9. Blog Preview (Home) ===========
+async function initializeBlogPreview() {
+    const container = document.querySelector('[data-blog-preview]');
+    if (!container) return;
+
+    try {
+        const response = await fetch('blog.html', { credentials: 'same-origin' });
+        if (!response.ok) throw new Error(`Failed to load blog preview: ${response.status}`);
+
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const entries = Array.from(doc.querySelectorAll('[data-entry]'))
+            .map((entry) => {
+                const link = entry.querySelector('a[href]');
+                const href = link ? link.getAttribute('href') : 'blog.html';
+                const img = entry.querySelector('.featured-cover img, .entry-thumb img, [data-image-src]');
+                return {
+                    title: entry.dataset.title || '',
+                    excerpt: entry.dataset.excerpt || '',
+                    topic: entry.dataset.topic || 'notes',
+                    date: entry.dataset.date || '',
+                    status: entry.dataset.status || 'writing',
+                    image: entry.dataset.image || (img ? img.getAttribute('src') : '') || '',
+                    href: href || 'blog.html'
+                };
+            })
+            .filter((entry) => entry.title && entry.date)
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .slice(0, 2);
+
+        if (!entries.length) return;
+
+        container.innerHTML = entries.map((entry) => renderBlogPreviewCard(entry)).join('');
+        initializeMediaSlots();
+
+        container.querySelectorAll('.blog-preview-card').forEach((card, index) => {
+            card.classList.add('scroll-animate');
+            // If the observer already ran, make sure cards become visible.
+            requestAnimationFrame(() => {
+                card.classList.add('in-view');
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
         });
+    } catch (error) {
+        // Keep the static fallback link to the blog.
+        console.warn('Blog preview unavailable:', error);
     }
+}
 
-    // Keyboard navigation for custom elements
-    document.addEventListener('keydown', function(e) {
-        // Enter key activates buttons and links
-        if (e.key === 'Enter') {
-            const target = e.target;
-            if (target.classList.contains('project-card') ||
-                target.classList.contains('cta-btn')) {
-                target.click();
-            }
-        }
+function renderBlogPreviewCard(entry) {
+    const topicLabel = formatTopicLabel(entry.topic);
+    const topicClass = `topic-${escapeHtml(entry.topic)}`;
+    const dateLabel = formatPreviewDate(entry.date);
+    const statusClass = entry.status === 'published' ? 'is-live' : '';
+    const statusLabel = entry.status === 'published' ? 'New' : 'Writing';
+    const ctaLabel = entry.status === 'published' ? 'Read entry' : 'Visit the blog';
+    const mediaImg = entry.image
+        ? `<img class="media-slot-img" src="${escapeAttribute(entry.image)}" alt="" loading="lazy">`
+        : `<img class="media-slot-img" alt="">`;
 
-        // Escape key closes mobile menu
-        if (e.key === 'Escape') {
-            const hamburger = document.getElementById('hamburger');
-            const navMenu = document.querySelector('.nav-menu');
-            const navOverlay = document.getElementById('navOverlay');
-            if (hamburger && navMenu && navMenu.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-                if (navOverlay) navOverlay.classList.remove('active');
-                document.body.classList.remove('no-scroll');
-                hamburger.setAttribute('aria-expanded', 'false');
-                hamburger.focus();
-            }
-        }
-    });
+    return `
+        <a class="blog-preview-card reveal" href="${escapeAttribute(entry.href)}">
+            <div class="blog-preview-media" aria-hidden="true">
+                <div class="media-slot">
+<!--                    <div class="media-slot-placeholder">-->
+<!--                        <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                        <span class="mono">preview</span>-->
+<!--                    </div>-->
+                    ${mediaImg}
+                </div>
+            </div>
+            <div class="blog-preview-body">
+                <div class="blog-preview-top">
+                    <p class="blog-preview-meta mono">
+                        <span class="topic-dot ${topicClass}" aria-hidden="true"></span>
+                        ${escapeHtml(topicLabel)}
+                        <span class="meta-separator" aria-hidden="true">·</span>
+                        ${escapeHtml(dateLabel)}
+                    </p>
+                    <span class="blog-preview-status ${statusClass} mono">${statusLabel}</span>
+                </div>
+                <h3 class="blog-preview-title">${escapeHtml(entry.title)}</h3>
+                <p class="blog-preview-excerpt">${escapeHtml(entry.excerpt)}</p>
+                <span class="blog-preview-cta">
+                    ${ctaLabel}
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </span>
+            </div>
+        </a>
+    `;
+}
+
+function formatTopicLabel(topic) {
+    if (!topic) return 'Notes';
+    return topic.charAt(0).toUpperCase() + topic.slice(1);
+}
+
+function formatPreviewDate(value) {
+    const [year, month, day] = value.split('-');
+    if (!year || !month || !day) return value;
+    return `${year}.${month}.${day}`;
+}
+
+function escapeAttribute(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 }
 
 // Performance optimization: Debounce scroll events

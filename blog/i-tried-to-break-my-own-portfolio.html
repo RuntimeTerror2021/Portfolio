@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>I Tried to Break My Own Portfolio | Aaryan Soni</title>
+    <meta name="description" content="A weekend of treating my own website like a target, and the unglamorous security lessons that came out of it.">
+    <meta name="author" content="Aaryan Soni">
+
+    <meta property="og:title" content="I Tried to Break My Own Portfolio | Aaryan Soni">
+    <meta property="og:description" content="A weekend of treating my own website like a target, and the unglamorous security lessons that came out of it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://aasoni.dev/blog/i-tried-to-break-my-own-portfolio">
+
+    <link rel="shortcut icon" href="../media/logo.png" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../src/styles.css">
+    <link rel="stylesheet" href="../src/article.css">
+</head>
+<body class="article-page">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo" aria-label="aasoni.dev home">
+            <img src="../media/logo%20bgr.png" alt="AS logo">
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+            <div class="nav-drawer-header">
+                <a href="../index.html" class="nav-drawer-brand">
+                    <img src="../media/logo%20bgr.png" alt="AS logo">
+                    <span>aasoni.dev</span>
+                </a>
+                <button class="nav-close" id="navClose" aria-label="Close menu" aria-controls="navMenu">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+
+            <div class="nav-drawer-footer">
+                <a href="../index.html#contact" class="cta-btn primary nav-drawer-cta">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    Get In Touch
+                </a>
+                <div class="nav-drawer-social">
+                    <a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:me@aasoni.dev" aria-label="Email Contact">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="../index.html#contact" class="cta-btn primary">Get In Touch</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+    <header class="article-hero">
+        <div class="container article-hero-grid">
+            <div class="article-hero-inner">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../blog.html">~/blog</a>
+                    <span class="crumb-separator" aria-hidden="true">/</span>
+                    <span>i-tried-to-break-my-own-portfolio</span>
+                </nav>
+
+                <div class="article-kicker">
+                    <span class="topic-dot topic-security" aria-hidden="true"></span>
+                    <span>Security</span>
+                    <span class="byline-separator" aria-hidden="true">·</span>
+                    <span class="article-format">Essay</span>
+                </div>
+
+                <h1 class="article-title">I Tried to Break My Own Portfolio</h1>
+
+                <p class="article-lede">
+                    For one weekend, I stopped treating aasoni.dev like a portfolio and started treating
+                    it like a target. The goal was not a dramatic exploit. It was to answer a smaller,
+                    more useful question: what does this site assume about the person on the other side
+                    of the screen?
+                </p>
+
+                <div class="article-byline">
+                    <span class="article-author">
+                        <img src="../media/pfp.jpeg" alt="">
+                        Aaryan Soni
+                    </span>
+                    <span class="byline-separator" aria-hidden="true">·</span>
+                    <time datetime="2026-11-28">November 28, 2026</time>
+                    <span class="byline-separator" aria-hidden="true">·</span>
+                    <span>5 min read</span>
+                </div>
+            </div>
+
+            <figure class="article-hero-media">
+                <div class="article-hero-image-frame">
+                    <!-- Drop an image in by adding src to the img below (path is
+                         relative to blog/). Without a src the placeholder shows. -->
+                    <div class="media-slot">
+                        <div class="media-slot-placeholder">
+                            <i class="fas fa-image" aria-hidden="true"></i>
+                            <span class="mono">article cover image</span>
+                        </div>
+                        <img class="media-slot-img" alt="">
+                    </div>
+                </div>
+                <figcaption class="article-hero-caption mono">Optional image caption / context</figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <div class="container article-layout">
+        <article class="article-body">
+            <div class="prose">
+                <p>
+                    A portfolio is a strange kind of website. It is small, mostly static, and rarely
+                    handles anything sensitive. That makes it easy to assume there is nothing worth
+                    protecting. But "nothing sensitive" is not the same as "nothing worth understanding."
+                </p>
+
+                <div class="callout">
+                    <span class="callout-label">TL;DR</span>
+                    <p>
+                        Every public site has a threat model, even when nobody wrote it down. Mine was
+                        mostly optimism. Writing the assumptions down was more useful than any scanner
+                        output.
+                    </p>
+                </div>
+
+                <p>
+                    I did not find a movie-style vulnerability. What I found was a set of small,
+                    ordinary assumptions: that the form endpoint would only be used by the form, that
+                    third-party scripts would behave, and that because the site was static, it was
+                    somehow inert. None of those assumptions survived contact with a browser.
+                </p>
+
+                <h2 id="the-rules">The rules I gave myself</h2>
+                <p>
+                    A self-audit is easy to turn into theater. You run a scanner, feel productive, and
+                    learn nothing. I wanted the opposite: a short list of constraints that forced me
+                    to actually understand what I was looking at.
+                </p>
+                <ul>
+                    <li>Only test what I own. No probing third-party infrastructure.</li>
+                    <li>Stay on the public surface. No attempt to access accounts or data that are not mine.</li>
+                    <li>Write down every assumption before testing it.</li>
+                    <li>Fix the boring findings first. They are usually the real ones.</li>
+                    <li>Do not confuse a clean scan with a safe design.</li>
+                </ul>
+                <p>
+                    That last rule matters more than the others. A scanner can tell you that a header
+                    is missing. It cannot tell you whether the thing behind the header was designed
+                    with the right question in mind.
+                </p>
+
+                <h2 id="boring-work">The boring work is the actual work</h2>
+                <p>
+                    Most of the weekend went into things that will never make a good story: reading
+                    response headers, checking dependency versions, re-reading the form submission
+                    path, and listing every third-party origin that receives any authority from the
+                    page.
+                </p>
+                <p>
+                    Static sites are not inert. They still ship JavaScript, load fonts and icons from
+                    other origins, expose configuration, and submit data to endpoints. Each of those
+                    is a decision. Most of the time, those decisions are inherited from a template and
+                    never revisited.
+                </p>
+                <p>
+                    I wrote the trust boundaries out as a table. It looked almost embarrassing in its
+                    simplicity, which is usually a sign that it is accurate:
+                </p>
+                <pre><code>asset                    readable by     writable by
+-----------------------------------------------------------
+static HTML / CSS / JS   everyone        me
+firebase config          everyone        me
+form endpoint            everyone        anyone
+client-side validation   everyone        nobody who matters</code></pre>
+                <p>
+                    That table contains two lessons. First, a public Firebase configuration is often
+                    normal; the security boundary is the rules that govern the data, not the config
+                    itself. Second, any endpoint that accepts a public form submission is a write
+                    surface. If it can be called from a browser, it can be called without the browser
+                    I wrote.
+                </p>
+
+                <h2 id="first-finding">The first finding was a habit</h2>
+                <p>
+                    The most useful finding was not a missing header. It was the gap between what I
+                    believed the site did and what the site could prove.
+                </p>
+                <p>
+                    Client-side validation is a courtesy. It makes the form pleasant to use, but it
+                    does not make the endpoint safe. The same is true of disabled buttons, hidden
+                    fields, and anything else that lives in the page. If the browser can see it, the
+                    browser can change it. That is not a bug in the browser; it is the browser doing
+                    its job.
+                </p>
+                <p>
+                    Once I accepted that, the checklist got simpler. I stopped asking "is this
+                    protected?" and started asking "protected by what, from whom, and where does that
+                    enforcement actually happen?" Those questions are less satisfying than a red
+                    warning light, but they lead somewhere.
+                </p>
+
+                <blockquote>
+                    <p>
+                        A security control that exists only in the client is not a control. It is a
+                        suggestion with good typography.
+                    </p>
+                </blockquote>
+
+                <h2 id="what-changed">What changed</h2>
+                <p>
+                    I made a short list of changes and a longer list of things to keep watching. The
+                    changes were intentionally unglamorous:
+                </p>
+                <ul>
+                    <li>Write the threat model down, in plain language, next to the code.</li>
+                    <li>Treat the contact endpoint as untrusted input, no matter what the form says.</li>
+                    <li>Reduce the number of third-party origins that can execute or load content.</li>
+                    <li>Start a Content Security Policy in report-only mode before enforcing it.</li>
+                    <li>Keep dependencies current and remove anything that is not pulling its weight.</li>
+                </ul>
+                <p>
+                    That last one is a security control too. Every dependency is a small, permanent
+                    grant of trust. A package that saves ten lines but adds a new origin, a new build
+                    step, and a new update obligation is not automatically a good trade.
+                </p>
+
+                <div class="callout">
+                    <span class="callout-label">a note on scope</span>
+                    <p>
+                        This was a self-audit, not a penetration test with a signed scope document.
+                        The value was in the process: making the assumptions visible, checking the
+                        ones I could check, and fixing the parts that were clearly mine to fix.
+                    </p>
+                </div>
+
+                <h2 id="takeaway">The takeaway</h2>
+                <p>
+                    I did not finish this work, because security work does not finish. The site will
+                    change. New scripts will arrive. New endpoints will be added. The threat model
+                    that was accurate on Saturday will be slightly wrong by spring.
+                </p>
+                <p>
+                    What I have now is better than a clean scan: a short document that says what I
+                    trust, what I do not, and where the enforcement lives. That is enough to make the
+                    next change easier to judge.
+                </p>
+                <p>
+                    Break it. Fix it. Learn from it. The middle step is the one that takes the
+                    weekend.
+                </p>
+            </div>
+
+            <p class="article-endnote">
+                Written in Chicago. Tested only on systems I own. If you find something on this
+                site that I missed, <a href="../index.html#contact">tell me</a> — that is the point.
+            </p>
+        </article>
+
+        <aside class="article-aside" aria-label="Article navigation">
+            <nav class="toc" aria-label="On this page">
+                <p class="toc-title">on this page</p>
+                <ol id="tocList"></ol>
+            </nav>
+            <div class="article-share">
+                <button type="button" class="copy-link-btn" data-copy-link>
+                    <span data-copy-label>Copy link</span>
+                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <div class="container">
+        <footer class="article-footer">
+            <div class="article-footer-actions">
+                <a href="../blog.html" class="back-to-blog">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    Back to the blog
+                </a>
+                <div class="up-next">
+                    <span class="up-next-label">up next</span>
+                    <span class="up-next-title">The Field Kit: Web Security Testing — in progress</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img class="logo-img" src="../media/logo%20bgr.png" alt="AS logo">
+                    <div class="footer-tagline">aasoni.dev</div>
+                </div>
+                <p class="footer-description">
+                    Self-taught developer passionate about cybersecurity,
+                    full-stack development, and solving complex problems.
+                </p>
+                <div class="footer-social">
+                    <a href="https://youtube.com/@aasoni-dev" aria-label="Youtube">
+                        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:me@aasoni.dev" aria-label="Email">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#skills">Skills</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section services">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="../index.html#contact">Web Development</a></li>
+                    <li><a href="../index.html#contact">Cybersecurity Consulting</a></li>
+                    <li><a href="../index.html#contact">System Configuration</a></li>
+                    <li><a href="../index.html#contact">Custom Scripts</a></li>
+                    <li><a href="../index.html#contact">Internship/Mentorship</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <div class="footer-contact">
+                    <p>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:me@aasoni.dev">me@aasoni.dev</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        Chicago, IL
+                    </p>
+                    <p>
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        Available for projects
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aaryan Soni. <a style="color: lightblue" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+            <div class="footer-bottom-links">
+                <a href="../privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+</button>
+
+<script src="../src/article.js" type="module"></script>
+</body>
+</html>

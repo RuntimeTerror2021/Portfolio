@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	<!--
+		LISTICLE TEMPLATE
+		-----------------
+		1. Copy this file to blog/the-field-kit-web-security-testing.html
+		2. Replace the draft banner, title, lede, byline, and each .tool section.
+		3. Keep the .tool-number values in order; they are intentionally manual.
+		4. In blog.html, change the matching entry from data-status="writing"
+			 to data-status="published" and swap its .entry-row div for:
+			 <a class="entry-row" href="blog/the-field-kit-web-security-testing.html">
+		5. Every h2 gets an automatic id, TOC entry, and anchor link.
+
+		The file begins with an underscore, so it is excluded from the
+		production build. Preview it locally with `npm run dev`.
+	-->
+	
+	<title>I Want to Learn How to Code, But I Don’t Know How | Aaryan Soni</title>
+	<meta name="description" content="Many new developers are intimidated by the prospect of learning how to code. This article offers a few tips for getting started.">
+	<meta name="author" content="Aaryan Soni">
+	
+	<meta property="og:title" content="I Want to Learn How to Code, But I Don’t Know How | Aaryan Soni">
+	<meta property="og:description" content="Many new developers are intimidated by the prospect of learning how to code. This article offers a few tips for getting started.">
+	<meta property="og:type" content="article">
+	
+	<link rel="shortcut icon" href="../media/logo.png" type="image/x-icon">
+	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+	
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	
+	<link rel="stylesheet" href="../src/styles.css">
+	<link rel="stylesheet" href="../src/article.css">
+	
+	<style>
+		
+		.tool-links {display: none;}}
+	</style>
+</head>
+<body class="article-page">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+	<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+	<div class="nav-container">
+		<a href="../index.html" class="nav-logo" aria-label="aasoni.dev home">
+			<img src="../media/logo%20bgr.png" alt="AS logo">
+		</a>
+		
+		<div class="nav-menu" id="navMenu">
+			<div class="nav-drawer-header">
+				<a href="../index.html" class="nav-drawer-brand">
+					<img src="../media/logo%20bgr.png" alt="AS logo">
+					<span>aasoni.dev</span>
+				</a>
+				<button class="nav-close" id="navClose" aria-label="Close menu" aria-controls="navMenu">
+					<i class="fas fa-times" aria-hidden="true"></i>
+				</button>
+			</div>
+			
+			<ul class="nav-links">
+				<li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+				<li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+				<li class="nav-item"><a href="../blog.html" class="nav-link active" aria-current="page">Blog</a></li>
+				<li class="nav-item"><a href="../index.html#projects" class="nav-link">Projects</a></li>
+				<li class="nav-item"><a href="../index.html#skills" class="nav-link">Skills</a></li>
+				<li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+			</ul>
+			
+			<div class="nav-drawer-footer">
+				<a href="../index.html#contact" class="cta-btn primary nav-drawer-cta">
+					<i class="fas fa-paper-plane" aria-hidden="true"></i>
+					Get In Touch
+				</a>
+				<div class="nav-drawer-social">
+					<a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+						<i class="fab fa-github" aria-hidden="true"></i>
+					</a>
+					<a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+						<i class="fab fa-linkedin" aria-hidden="true"></i>
+					</a>
+					<a href="mailto:me@aasoni.dev" aria-label="Email Contact">
+						<i class="fas fa-envelope" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+		
+		<div class="nav-actions">
+			<a href="../index.html#contact" class="cta-btn primary">Get In Touch</a>
+			<button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+				<span></span><span></span><span></span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+	<div class="reading-progress" aria-hidden="true"><span></span></div>
+	
+	<header class="article-hero">
+		<div class="container article-hero-inner">
+			<nav class="article-breadcrumb" aria-label="Breadcrumb">
+				<a href="../blog.html">~/blog</a>
+				<span class="crumb-separator" aria-hidden="true">/</span>
+				<span>learn-to-code</span>
+			</nav>
+			
+			<div class="article-kicker">
+				
+				
+				<!--				<span class="byline-separator" aria-hidden="true">·</span>-->
+				
+				<!--				<span class="byline-separator" aria-hidden="true">·</span>-->
+				<!--				<span>Draft</span>-->
+			</div>
+			
+			<h1 class="article-title">I Want to Learn How to Code, But I Don’t Know How</h1>
+			
+			<p class="article-lede">
+				Many new developers are intimidated by the prospect of learning how to code. This article offers a few tips for getting started.
+			</p>
+			
+			<div class="article-byline">
+                <span class="article-author">
+                    <img src="../media/pfp.jpeg" alt="">
+                    Aaryan Soni
+                </span>
+				<span class="byline-separator" aria-hidden="true">·</span>
+				<span class="article-format">2026.12.09</span>
+				<span class="byline-separator" aria-hidden="true">·</span>
+				<span>5 min read</span>
+				<span class="byline-separator" aria-hidden="true">·</span>
+				<div>
+					<span class="topic-dot topic-notes" style="display: inline-flex" aria-hidden="true"></span>
+					<span>Notes</span>
+				</div>
+			</div>
+		</div>
+	</header>
+	
+	<div class="container article-layout">
+		<article class="article-body">
+			<div class="prose">
+				
+				
+<!--				<div class="quick-picks" id="quick-picks">-->
+<!--					<p class="quick-picks-title">Quick Picks</p>-->
+<!--					<ol>-->
+<!--						<li>-->
+<!--							<a href="#debug-tool">Built-in IDE Debug Tool</a>-->
+<!--							<span class="pick-tag">monitor</span>-->
+<!--						</li>-->
+<!--						<li>-->
+<!--							<a href="#devtools">DevTools</a>-->
+<!--							<span class="pick-tag">inspect</span>-->
+<!--						</li>-->
+<!--						<li>-->
+<!--							<a href="#browser-console">Browser Console</a>-->
+<!--							<span class="pick-tag">experiment</span>-->
+<!--						</li>-->
+<!--						<li>-->
+<!--							<a href="#burp-suite">Burp Suite Community</a>-->
+<!--							<span class="pick-tag">intercept</span>-->
+<!--						</li>-->
+<!--					</ol>-->
+<!--				</div>-->
+				
+				<p>
+					If this sounds like you, I have your back. This is the dilemma of many beginner programmers and incoming computer science students who aspire to break into the tech industry one day, but don’t know where to begin. While doing so can be very challenging, what most people don’t understand is that it just takes a little guidance to get started and build your way up to mastery.
+				</p>
+				
+				<p>
+					Every programmer’s path begins with the basics: “Hello World”, video tutorials, copying from StackOverflow, and online lessons (at least, before LLMs became popular). If you’re looking to embark on this journey, start basic with fundamental operations and work your way up to bigger projects:
+				</p>
+				
+				<section class="tool">
+					<div class="tool-header">
+						<span class="tool-number mono">01</span>
+						<div>
+							<h2 class="tool-title" id="debug-tool">Choose a single beginner-friendly language</h2>
+							<!--							<p class="tool-tagline">The environment, not the answer</p>-->
+						</div>
+					</div>
+<!--					<div class="tool-meta">-->
+<!--						<span class="tool-badge is-free">Free</span>-->
+<!--						<span class="tool-badge is-open">Open source</span>-->
+<!--						<span class="tool-badge">Widely available</span>-->
+<!--					</div>-->
+					<p>
+						...to focus on, like Python or JavaScript; focusing entirely on one will allow you to become proficient in it while learning fundamentals that apply to more than just one language.
+					
+					</p>
+					<!--					<div class="tool-verdict">-->
+					<!--						<strong>Why it earns a slot:</strong> a consistent, disposable workspace-->
+					<!--						means I spend less time installing dependencies and more time testing.-->
+					<!--					</div>-->
+					<div class="tool-pros-cons">
+						<div class="tool-pros">
+							<h4>keep it for</h4>
+							<ul>
+								<li>A repeatable environment with the usual tools present.</li>
+								<li>Keeping test activity separate from daily work.</li>
+								<li>Recovering quickly if something goes sideways.</li>
+							</ul>
+						</div>
+						<div class="tool-cons">
+							<h4>watch out for</h4>
+							<ul>
+								<li>The tool count can become a substitute for a plan.</li>
+								<li>Persistence deserves the same care as any other disk.</li>
+							</ul>
+						</div>
+					</div>
+					<div class="tool-links">
+						<a href="https://visualstudio.microsoft.com/vs/features/debugging-and-diagnostics/" target="_blank" rel="noopener noreferrer">visualstudio.microsoft.com</a>
+						<a class="tool-back" href="#quick-picks">Back to the short list</a>
+					</div>
+				</section>
+				
+				
+				<section class="tool">
+					<div class="tool-header">
+						<span class="tool-number mono">02</span>
+						<div>
+							<h2 class="tool-title" id="devtools">Use your resources.</h2>
+							<!--							<p class="tool-tagline">When the browser's version of events is not enough</p>-->
+						</div>
+					</div>
+<!--					<div class="tool-meta">-->
+<!--						<span class="tool-badge is-free">Free</span>-->
+<!--						<span class="tool-badge is-open">Open source</span>-->
+<!--						<span class="tool-badge">Interactive</span>-->
+<!--					</div>-->
+					<p>
+						Many sites, videos, and guides online are 100% free and can be great starting places for your programming journey. Utilize
+						<a target="_blank" href="https://www.w3schools.com/">W3Schools</a>, <a target="_blank" href="https://codecademy.com/">Codecademy</a>, <a target="_blank"
+									href="https://khanacademy.org/">Khan Academy</a>, and the plethora of <a target="_blank" href="https://www.youtube.com/results?search_query=learning+to+code">YouTube</a> tutorials to guide you through new projects or languages.
+					</p>
+					<!--					<div class="tool-verdict">-->
+					<!--						<strong>Why it earns a slot:</strong> it turns "the request failed" into a-->
+					<!--						sequence of packets with timestamps. That is usually where the real story is.-->
+					<!--					</div>-->
+					<div class="tool-pros-cons">
+						<div class="tool-pros">
+							<h4>keep it for</h4>
+							<ul>
+								<li>Verifying what a page actually sends.</li>
+								<li>Understanding TLS and redirect behavior.</li>
+								<li>Separating application bugs from network ones.</li>
+							</ul>
+						</div>
+						<div class="tool-cons">
+							<h4>watch out for</h4>
+							<ul>
+								<li>Modern encryption hides payloads; metadata still matters.</li>
+								<li>A capture grows fast if you leave it running.</li>
+							</ul>
+						</div>
+					</div>
+					<div class="tool-links">
+						<a href="https://developer.chrome.com/docs/devtools" target="_blank" rel="noopener noreferrer">developer.chrome.com</a>
+						<a class="tool-back" href="#quick-picks">Back to the short list</a>
+					</div>
+				</section>
+				
+				<section class="tool">
+					<div class="tool-header">
+						<span class="tool-number mono">03</span>
+						<div>
+							<h2 class="tool-title" id="browser-console">Focus on learning the basics</h2>
+							<!--							<p class="tool-tagline">A second pair of eyes for the obvious things</p>-->
+						</div>
+					</div>
+<!--					<div class="tool-meta">-->
+<!--						<span class="tool-badge is-free">Free</span>-->
+<!--						<span class="tool-badge is-open">Open source</span>-->
+<!--						<span class="tool-badge">Scanner</span>-->
+<!--					</div>-->
+					<p>
+						 ...of computing before you actually start coding anything: how different number systems work (like Binary and Hexadecimal), how computer memory and storage works, and how code is evaluated.
+					
+					</p>
+					<!--					<div class="tool-verdict">-->
+					<!--						<strong>Why it earns a slot:</strong> it is a fast, honest baseline. The-->
+					<!--						results are most useful before I have convinced myself I know the app.-->
+					<!--					</div>-->
+					<div class="tool-pros-cons">
+						<div class="tool-pros">
+							<h4>keep it for</h4>
+							<ul>
+								<li>A quick baseline scan on an owned target.</li>
+								<li>Spidering a site to find its shape.</li>
+								<li>Checking headers and cookie settings.</li>
+							</ul>
+						</div>
+						<div class="tool-cons">
+							<h4>watch out for</h4>
+							<ul>
+								<li>Automated findings need manual confirmation.</li>
+								<li>Scanning intensity should match the permission you have.</li>
+							</ul>
+						</div>
+					</div>
+					<div class="tool-links">
+						<a href="https://source.firefox.dev/docs/devtools-user/web_console/" target="_blank" rel="noopener noreferrer">firefox.dev</a>
+						<a class="tool-back" href="#quick-picks">Back to the short list</a>
+					</div>
+				</section>
+				
+				<section class="tool">
+					<div class="tool-header">
+						<span class="tool-number mono">04</span>
+						<div>
+							<h2 class="tool-title" id="burp-suite">Equip yourself well.</h2>
+							<!--							<p class="tool-tagline">The intercepting proxy I start with</p>-->
+						</div>
+					</div>
+<!--					<div class="tool-meta">-->
+<!--						<span class="tool-badge is-free">Free tier</span>-->
+<!--						<span class="tool-badge">macOS · Linux · Windows</span>-->
+<!--						<span class="tool-badge">Local</span>-->
+<!--					</div>-->
+					<p>
+						 Each programming language typically has its own industry-standard recommended Integrated Development Environment (IDE), which is software used to make programs. Use
+						<a target="_blank" href="https://learn.microsoft.com/en-us/shows/visual-studio-code/">Microsoft VSCode</a> for general compatibility,
+						<a target="_blank" href="https://www.jetbrains.com/webstorm/">JetBrains WebStorm</a> for specialized web development, <a target="_blank"
+									href="https://eclipseide.org/">Eclipse IDE</a> for Java development, or sites like <a target="_blank" href="https://replit.com/">Replit</a> if you prefer cloud-based solutions.
+					
+					</p>
+					<!--					<div class="tool-verdict">-->
+					<!--						<strong>Why it earns a slot:</strong> it makes the invisible part of a web-->
+					<!--						request editable. Repeater alone is worth the install.-->
+					<!--					</div>-->
+					<div class="tool-pros-cons">
+						<div class="tool-pros">
+							<h4>keep it for</h4>
+							<ul>
+								<li>Manual request editing and replay.</li>
+								<li>Mapping parameters, headers, and cookies.</li>
+								<li>Learning how an application actually behaves.</li>
+							</ul>
+						</div>
+						<div class="tool-cons">
+							<h4>watch out for</h4>
+							<ul>
+								<li>The free edition intentionally limits automated features.</li>
+								<li>It is easy to stop reading and start clicking.</li>
+							</ul>
+						</div>
+					</div>
+<!--					<p>-->
+<!--						The discipline is to write down what you expected before you send the-->
+<!--						modified request. Otherwise the tool becomes a very fast way to generate-->
+<!--						noise.-->
+<!--					</p>-->
+					<div class="tool-links">
+						<a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">portswigger.net</a>
+						<a class="tool-back" href="#quick-picks">Back to the short list</a>
+					</div>
+				</section>
+				
+				<!--				<div class="listicle-summary">-->
+				<!--					<h2 id="the-loop">The loop, not the kit</h2>-->
+				<!--					<p>-->
+				<!--						The kit is only useful if it supports a repeatable loop: observe, change one-->
+				<!--						thing, verify the result, write it down. If a tool does not make one of those-->
+				<!--						steps easier, it is weight.-->
+				<!--					</p>-->
+				<!--					<p>-->
+				<!--						The next version of this list will probably be shorter. That is the goal.-->
+				<!--					</p>-->
+				<!--				</div>-->
+							</div>
+				
+				<!--			<p class="article-endnote">-->
+				<!--				Draft entry. Replace this note with your own closing line before publishing.-->
+				<!--			</p>-->
+		</article>
+		
+		<aside class="article-aside" aria-label="Article navigation">
+			<nav class="toc" aria-label="On this page">
+				<p class="toc-title">on this page</p>
+				<ol id="tocList"></ol>
+			</nav>
+			<div class="article-share">
+				<button type="button" class="copy-link-btn" data-copy-link>
+					<span data-copy-label>Copy article link</span>
+					<i class="fa-solid fa-link" aria-hidden="true"></i>
+				</button>
+			</div>
+		</aside>
+	</div>
+	
+	<div class="container">
+		<footer class="article-footer">
+			<div class="article-footer-actions">
+				<a href="../blog.html" class="back-to-blog">
+					<i class="fas fa-arrow-left" aria-hidden="true"></i>
+					Back to the blog
+				</a>
+				<div class="up-next">
+					<a href="useful-tools.html" class="back-to-blog">
+						Read more
+						<i class="fas fa-arrow-right" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+	<div class="container">
+		<div class="footer-content">
+			<div class="footer-section">
+				<div class="footer-logo">
+					<img class="logo-img" src="../media/logo%20bgr.png" alt="AS logo">
+					<div class="footer-tagline">aasoni.dev</div>
+				</div>
+				<p class="footer-description">
+					Self-taught developer passionate about cybersecurity,
+					full-stack development, and solving complex problems.
+				</p>
+				<div class="footer-social">
+					<a target="_blank" href="https://docs.google.com/document/d/1DDPvsWPpRQFjH5OsgPA97iLCEA5vM3JCUU0VigH0ssE/edit?usp=sharing" aria-label="Resume" title="View Resume">
+						<i class="fas fa-file" aria-hidden="true"></i>
+						Resume
+					</a>
+					<a href="https://youtube.com/@aasoni-dev" aria-label="Youtube">
+						<i class="fa-brands fa-youtube" aria-hidden="true"></i>
+					</a>
+					<a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+						<i class="fab fa-github" aria-hidden="true"></i>
+					</a>
+					<!--                    <a href="https://linkedin.com/in/aasoni" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">-->
+					<!--                        <i class="fab fa-linkedin" aria-hidden="true"></i>-->
+					<!--                    </a>-->
+					<a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+						<i class="fab fa-linkedin" aria-hidden="true"></i>
+					</a>
+					<a href="mailto:me@aasoni.dev" aria-label="Email">
+						<i class="fas fa-envelope" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+			
+			<div class="footer-links-group">
+				<div class="footer-section">
+					<h4>Quick Links</h4>
+					<ul class="footer-links">
+						<li><a href="../index.html#about">About</a></li>
+						<li><a href="../index.html#skills">Skills</a></li>
+						<li><a href="../index.html#projects">Projects</a></li>
+						<li><a href="../blog.html">Blog</a></li>
+						<li><a href="../index.html#contact">Contact</a></li>
+					</ul>
+				</div>
+				
+				<div class="footer-section services">
+					<h4>Services</h4>
+					<ul class="footer-links">
+						<li><a href="../index.html#contact">Web Development</a></li>
+						<li><a href="../index.html#contact">Cybersecurity Consulting</a></li>
+						<li><a href="../index.html#contact">System Configuration</a></li>
+						<li><a href="../index.html#contact">Custom Scripts</a></li>
+						<li><a href="../index.html#contact">Internship/Mentorship</a></li>
+					</ul>
+				</div>
+				
+				<div class="footer-section">
+					<h4>Contact Info</h4>
+					<div class="footer-contact">
+						<p><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:me@aasoni.dev">me@aasoni.dev</a></p>
+						<p><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Chicago, IL</p>
+						<p><i class="fas fa-clock" aria-hidden="true"></i>Available for projects</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer-bottom">
+			<p>&copy; 2026 Aaryan Soni. <a style="color: lightblue" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+			<div class="footer-bottom-links">
+				<a href="../privacy.html">Privacy Policy</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+	<i class="fas fa-chevron-up" aria-hidden="true"></i>
+</button>
+
+<script src="../src/article.js" type="module"></script>
+</body>
+</html>

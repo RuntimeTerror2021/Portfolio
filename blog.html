@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog | Aaryan Soni</title>
+    <meta name="title" content="Blog | Aaryan Soni">
+    <meta name="description" content="Field notes from Aaryan Soni on cybersecurity, systems, web development, design, and learning without a syllabus.">
+    <meta name="keywords" content="cybersecurity blog, web development blog, system configuration, kali linux, self-taught developer">
+    <meta name="author" content="Aaryan Soni">
+
+    <meta property="og:title" content="Blog | Aaryan Soni">
+    <meta property="og:description" content="Field notes on breaking, fixing, and learning what lives beneath the surface.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aasoni.dev/blog">
+
+    <link rel="shortcut icon" href="media/logo.png" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet" href="src/blog.css">
+</head>
+<body class="blog-page">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="aasoni.dev home">
+            <img src="media/logo%20bgr.png" alt="AS logo">
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+            <div class="nav-drawer-header">
+                <a href="index.html" class="nav-drawer-brand">
+                    <img src="media/logo%20bgr.png" alt="AS logo">
+                    <span>aasoni.dev</span>
+                </a>
+                <button class="nav-close" id="navClose" aria-label="Close menu" aria-controls="navMenu">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link active" aria-current="page">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+
+            <div class="nav-drawer-footer">
+                <a href="index.html#contact" class="cta-btn primary nav-drawer-cta">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    Get In Touch
+                </a>
+                <div class="nav-drawer-social">
+                    <a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:me@aasoni.dev" aria-label="Email Contact">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="index.html#contact" class="cta-btn primary">Get In Touch</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+    <!-- Blog masthead -->
+    <header class="blog-hero">
+        <div class="blog-grid-texture" aria-hidden="true"></div>
+        <div class="container blog-hero-grid">
+            <div class="blog-intro">
+<!--                <p class="blog-eyebrow mono">-->
+<!--                    <span class="eyebrow-path">~/blog</span>-->
+<!--                    <span class="eyebrow-separator" aria-hidden="true">/</span>-->
+<!--                    <span class="eyebrow-label">index</span>-->
+<!--                </p>-->
+                <h1 class="blog-title"><span id="blogTypeText">Blog</span><span class="title-cursor" aria-hidden="true">_</span></h1>
+                <p class="blog-lede">
+                    My journals on breaking, fixing, and learning.
+                    Security, systems, the web, design, and useful tips galore.
+                </p>
+                <dl class="blog-stats mono">
+<!--                    <div>-->
+<!--                        <dt>entries</dt>-->
+<!--                        <dd id="statEntries">11</dd>-->
+<!--                    </div>-->
+<!--                    <div>-->
+<!--                        <dt>topics</dt>-->
+<!--                        <dd id="statTopics">5</dd>-->
+<!--                    </div>-->
+                    <div>
+                        <dt>updated on</dt>
+                        <dd id="statUpdated">2026.12.09</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <aside class="recent-terminal terminal-window" aria-label="Latest entries">
+                <div class="terminal-header">
+                    <div class="terminal-buttons" aria-hidden="true">
+                        <span class="btn-close"></span>
+                        <span class="btn-minimize"></span>
+                        <span class="btn-maximize"></span>
+                    </div>
+                    <div class="terminal-title">blog – zsh</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="prompt">blog %</span>
+                        <span class="command">ls -t ./entries | head -2</span>
+                    </div>
+<!--is-draft, then remove is-live, and make a -> div -->
+									
+									<a class="terminal-entry" href="blog/useful-tools.html">
+										<span class="terminal-date">2026.12.09</span>
+										<span class="terminal-name">4 Useful Tools for Debugging and Testing Webpages</span>
+										<span class="terminal-state is-live">read <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+									</a>
+                    <a class="terminal-entry" href="#">
+                        <span class="terminal-date">2026.12.09</span>
+                        <span class="terminal-name">I Want to Learn How to Code, But I Don’t Know How</span>
+                        <span class="terminal-state is-live">read <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                    
+
+                    <div class="terminal-line terminal-line-spaced">
+                        <span class="prompt">blog %</span>
+                        <span class="command">cat mission.txt</span>
+                    </div>
+                    <div class="terminal-line output">Leave the place a little harder to break than you found it.</div>
+                    <div class="terminal-line">
+                        <span class="prompt">blog %</span>
+                        <span class="cursor-blink">_</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <!-- Sticky controls -->
+    <div class="blog-controls" id="blogControls">
+        <div class="container blog-controls-inner">
+            <div class="topic-filters" role="group" aria-label="Filter entries by topic">
+                <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+                    All <span class="filter-count" data-count-for="all">11</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="security" aria-pressed="false">
+                    <span class="topic-dot topic-security" aria-hidden="true"></span>
+                    Security <span class="filter-count" data-count-for="security">4</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="systems" aria-pressed="false">
+                    <span class="topic-dot topic-systems" aria-hidden="true"></span>
+                    Systems <span class="filter-count" data-count-for="systems">2</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="web" aria-pressed="false">
+                    <span class="topic-dot topic-web" aria-hidden="true"></span>
+                    Web <span class="filter-count" data-count-for="web">2</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="design" aria-pressed="false">
+                    <span class="topic-dot topic-design" aria-hidden="true"></span>
+                    Design <span class="filter-count" data-count-for="design">2</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="notes" aria-pressed="false">
+                    <span class="topic-dot topic-notes" aria-hidden="true"></span>
+                    Notes <span class="filter-count" data-count-for="notes">1</span>
+                </button>
+            </div>
+
+            <div class="control-tools">
+                <div class="blog-search">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <label class="sr-only" for="blogSearch">Search entries</label>
+                    <input type="search" id="blogSearch" name="blogSearch" placeholder="Search entries" autocomplete="off" spellcheck="false">
+                    <kbd class="search-hint" aria-hidden="true">/</kbd>
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <button type="button" class="sort-toggle" id="sortToggle" aria-label="Sort entries newest first" data-order="newest">
+                    <i class="fas fa-arrow-down-short-wide" aria-hidden="true"></i>
+                    <span class="sort-label">Newest</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="blog-index" aria-labelledby="indexHeading">
+        <div class="container">
+            <div class="stream-head">
+							<p class="stream-count mono"><span id="resultCount">11</span> results</p>
+							<button type="button" class="clear-filters" id="clearFilters" hidden>
+								<i class="fas fa-xmark" aria-hidden="true"></i>
+								Clear filters
+							</button>
+                
+                <div class="stream-meta">
+									<div>
+										<!--                    <p class="stream-path mono" id="streamPath">~/blog</p>-->
+										<h2 class="sr-only" id="indexHeading">Blog entries</h2>
+									</div>
+                </div>
+            </div>
+            <p class="sr-only" id="resultsAnnouncement" aria-live="polite"></p>
+
+            <div class="blog-layout">
+                <div class="blog-stream">
+                    <!-- Featured entry -->
+                    <!-- Image slots: set data-image="media/your-image.jpg" on an
+                         entry below to fill its cover/thumbnail on this page and
+                         on the homepage preview. Leave it empty for placeholders. -->
+                    <article class="featured-entry reveal"
+                             data-entry
+                             data-topic="security"
+                             data-date="2026-12-09"
+                             data-title="4 Useful Tools for Debugging and Testing Webpages"
+                             data-excerpt="My recommendations for looking at a web application the way an attacker or senior developer would."
+                             data-status="published"
+                             data-image="">
+                        <a class="featured-link" href="blog/useful-tools.html">
+                            <div class="featured-cover">
+                                <div class="cover-media" aria-hidden="true">
+                                    <div class="media-slot">
+                                        <div class="media-slot-placeholder">
+                                            <i class="fas fa-image" aria-hidden="true"></i>
+                                            <span class="mono">cover image</span>
+                                        </div>
+                                        <img class="media-slot-img" src="https://media.geeksforgeeks.org/wp-content/uploads/20190902105053/Debugging-Tips-To-Get-Better-At-It.png" alt="">
+                                    </div>
+                                </div>
+                                <span class="cover-badge mono">featured</span>
+                                <span class="cover-ghost mono">SECURITY</span>
+                                <span class="cover-index mono">01</span>
+                                <span class="cover-line"></span>
+                                <span class="cover-grid"></span>
+                            </div>
+                            <div class="featured-body">
+                                <p class="entry-meta mono">
+                                    <span class="topic-dot topic-security" aria-hidden="true"></span>
+                                    Security
+                                    <span class="meta-separator" aria-hidden="true">·</span>
+                                    2026.12.09
+                                    <span class="meta-separator" aria-hidden="true">·</span>
+                                    5 min
+                                </p>
+                                <h2 class="featured-title">4 Useful Tools for Debugging and Testing Webpages</h2>
+                                <p class="featured-excerpt">
+																	My recommendations for looking at a web application the way an attacker or senior developer would.
+                                </p>
+                                <span class="entry-cta">
+                                    Read entry
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Published and upcoming entries, newest first -->
+                    <div class="entry-list" id="entryList">
+                        <article class="entry reveal"
+                                 data-entry
+                                 data-topic="notes"
+                                 data-date="2026-12-02"
+                                 data-title="I Want to Learn How to Code, But I Don’t Know How"
+                                 data-excerpt="Many new developers are intimidated by the prospect of learning how to code. This article offers a few tips for getting started."
+                                 data-status="published"
+                                 data-image="">
+                            <div class="entry-row">
+                                <span class="entry-number mono" aria-hidden="true">02</span>
+                                <div class="entry-thumb" aria-hidden="true">
+                                    <div class="media-slot">
+                                        <div class="media-slot-placeholder">
+                                            <i class="fas fa-image" aria-hidden="true"></i>
+                                        </div>
+                                        <img class="media-slot-img" src="https://legacy.freerangestock.com/sample/170255/One_Idea_LLC____1STVFMTBJY.jpg" alt="">
+                                    </div>
+                                </div>
+															<a class="entry-link" href="blog/learn-to-code.html">
+                                <div class="entry-main">
+                                    <p class="entry-meta mono">
+                                        <span class="topic-dot topic-notes" aria-hidden="true"></span>
+                                        Notes
+																				<span class="meta-separator" aria-hidden="true">·</span>
+																				2026.12.09
+																				<span class="meta-separator" aria-hidden="true">·</span>
+																				5 min
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        <span class="format-tag">Field kit</span>-->
+                                    </p>
+                                    <h3 class="entry-title">I Want to Learn How to Code, But I Don’t Know How</h3>
+                                    <p class="entry-excerpt">
+																			Many new developers are intimidated by the prospect of learning how to code. This article offers a few tips for getting started.
+                                    </p>
+                                </div>
+															</a>
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+                            </div>
+                        </article>
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="systems"-->
+<!--                                 data-date="2026-11-18"-->
+<!--                                 data-title="Running Sequoia on a 2017 MacBook"-->
+<!--                                 data-excerpt="Root patching, broken Wi-Fi, and what an unsupported machine teaches you about assumptions."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">03</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-systems" aria-hidden="true"></span>-->
+<!--                                        Systems-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.11.18-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">Running Sequoia on a 2017 MacBook</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        Root patching, broken Wi-Fi, and what an unsupported machine teaches-->
+<!--                                        you about assumptions.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">12 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="web"-->
+<!--                                 data-date="2026-10-12"-->
+<!--                                 data-title="The 40ms Tax on Decorative Motion"-->
+<!--                                 data-excerpt="Every animation has a bill attached. Most of the time, nobody checks who pays it."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">04</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-web" aria-hidden="true"></span>-->
+<!--                                        Web-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.10.12-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">The 40ms Tax on Decorative Motion</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        Every animation has a bill attached. Most of the time, nobody checks-->
+<!--                                        who pays it.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">6 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="security"-->
+<!--                                 data-date="2026-09-24"-->
+<!--                                 data-title="A Kali USB Lives in My Bag"-->
+<!--                                 data-excerpt="Why a persistent live USB is still the most useful security tool I own."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">05</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-security" aria-hidden="true"></span>-->
+<!--                                        Security-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.09.24-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">A Kali USB Lives in My Bag</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        Why a persistent live USB is still the most useful security tool I own.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">5 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="systems"-->
+<!--                                 data-date="2026-07-19"-->
+<!--                                 data-title="What OpenCore Taught Me About Assumptions"-->
+<!--                                 data-excerpt="The machine said no. The documentation said no. The boot log disagreed."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">06</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-systems" aria-hidden="true"></span>-->
+<!--                                        Systems-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.07.19-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">What OpenCore Taught Me About Assumptions</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        The machine said no. The documentation said no. The boot log disagreed.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">7 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="design"-->
+<!--                                 data-date="2026-06-08"-->
+<!--                                 data-title="CSS Is a Design Tool, Not a Paint Bucket"-->
+<!--                                 data-excerpt="Good interfaces are decided before the first color swatch. The browser just makes the decision visible."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">07</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-design" aria-hidden="true"></span>-->
+<!--                                        Design-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.06.08-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">CSS Is a Design Tool, Not a Paint Bucket</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        Good interfaces are decided before the first color swatch. The browser-->
+<!--                                        just makes the decision visible.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">4 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="security"-->
+<!--                                 data-date="2026-05-02"-->
+<!--                                 data-title="OSINT Is Just Reading Carefully"-->
+<!--                                 data-excerpt="Most of what you need is already public. The skill is noticing the shape of it."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">08</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-security" aria-hidden="true"></span>-->
+<!--                                        Security-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.05.02-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">OSINT Is Just Reading Carefully</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        Most of what you need is already public. The skill is noticing the-->
+<!--                                        shape of it.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">6 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="notes"-->
+<!--                                 data-date="2026-03-14"-->
+<!--                                 data-title="Learning Without a Syllabus"-->
+<!--                                 data-excerpt="A practical system for turning curiosity into something you can actually do."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">09</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-notes" aria-hidden="true"></span>-->
+<!--                                        Notes-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2026.03.14-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">Learning Without a Syllabus</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        A practical system for turning curiosity into something you can-->
+<!--                                        actually do.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">5 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="web"-->
+<!--                                 data-date="2025-12-09"-->
+<!--                                 data-title="Rebuilding Ingredient Insight Around One Question"-->
+<!--                                 data-excerpt="The feature list was long. The useful product started with a single question."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">10</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-web" aria-hidden="true"></span>-->
+<!--                                        Web-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2025.12.09-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">Rebuilding Ingredient Insight Around One Question</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        The feature list was long. The useful product started with a single-->
+<!--                                        question.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">9 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+
+<!--                        <article class="entry reveal"-->
+<!--                                 data-entry-->
+<!--                                 data-topic="design"-->
+<!--                                 data-date="2025-10-21"-->
+<!--                                 data-title="The Terminal Is a UX Surface"-->
+<!--                                 data-excerpt="A prompt, a cursor, and a wall of text can still be a well-designed interface."-->
+<!--                                 data-status="writing"-->
+<!--                                 data-image="">-->
+<!--                            <div class="entry-row">-->
+<!--                                <span class="entry-number mono" aria-hidden="true">11</span>-->
+<!--                                <div class="entry-thumb" aria-hidden="true">-->
+<!--                                    <div class="media-slot">-->
+<!--                                        <div class="media-slot-placeholder">-->
+<!--                                            <i class="fas fa-image" aria-hidden="true"></i>-->
+<!--                                        </div>-->
+<!--                                        <img class="media-slot-img" alt="">-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="entry-main">-->
+<!--                                    <p class="entry-meta mono">-->
+<!--                                        <span class="topic-dot topic-design" aria-hidden="true"></span>-->
+<!--                                        Design-->
+<!--                                        <span class="meta-separator" aria-hidden="true">·</span>-->
+<!--                                        2025.10.21-->
+<!--                                    </p>-->
+<!--                                    <h3 class="entry-title">The Terminal Is a UX Surface</h3>-->
+<!--                                    <p class="entry-excerpt">-->
+<!--                                        A prompt, a cursor, and a wall of text can still be a well-designed-->
+<!--                                        interface.-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                                <div class="entry-side mono">-->
+<!--                                    <span class="entry-read">6 min</span>-->
+<!--                                    <span class="entry-state">Writing</span>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </article>-->
+                    </div>
+
+                    <!-- Empty state -->
+                    <div class="blog-empty" id="blogEmpty" hidden>
+                        <p class="empty-command mono"><span class="prompt">blog %</span> grep -r &quot;&quot; ./entries</p>
+                        <h2>No entries found.</h2>
+                        <p>
+                            Nothing here matches <span class="empty-match mono" id="emptyMatch"></span>.
+                            Try a broader topic or clear the filters.
+                        </p>
+                        <button type="button" class="cta-btn primary" id="emptyClear">
+                            <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                            Clear filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="blog-sidebar" aria-label="Blog sidebar">
+                    <section class="side-card reveal">
+                        <p class="side-eyebrow mono">now</p>
+                        <h2 class="side-title">On the workbench</h2>
+                        <ul class="now-list">
+                            <li>
+                                <span class="now-label">building</span>
+                                <span class="now-value">A cleaner Octane site</span>
+                            </li>
+                            <li>
+                                <span class="now-label">learning</span>
+                                <span class="now-value">SwiftUI & UIKit</span>
+                            </li>
+                            <li>
+                                <span class="now-label">reading</span>
+                                <span class="now-value">Nothing, at the moment :]</span>
+                            </li>
+                        </ul>
+                    </section>
+
+<!--                    <section class="side-card reveal">-->
+<!--                        <p class="side-eyebrow mono">archive</p>-->
+<!--                        <h2 class="side-title">By year</h2>-->
+<!--                        <div class="archive-list" role="group" aria-label="Filter entries by year">-->
+<!--                            <button type="button" class="archive-row" data-year="2026" aria-pressed="false">-->
+<!--                                <span>2026</span>-->
+<!--                                <span class="archive-count mono" data-count-year="2026">9</span>-->
+<!--                            </button>-->
+<!--                            <button type="button" class="archive-row" data-year="2025" aria-pressed="false">-->
+<!--                                <span>2025</span>-->
+<!--                                <span class="archive-count mono" data-count-year="2025">2</span>-->
+<!--                            </button>-->
+<!--                        </div>-->
+<!--                    </section>-->
+
+                    <section class="side-card side-random reveal">
+                        <p class="side-eyebrow mono">random</p>
+                        <h2 class="side-title">Can't decide?</h2>
+                        <p class="side-copy">Let the terminal pick for you.</p>
+                        <button type="button" class="random-entry-btn" id="randomEntry">
+                            <span class="mono">% shuf -n 1</span>
+                            <i class="fas fa-shuffle" aria-hidden="true"></i>
+                        </button>
+                    </section>
+
+                    <section class="side-card side-hello reveal">
+                        <p class="side-eyebrow mono">contact</p>
+                        <h2 class="side-title">Say hello</h2>
+                        <p class="side-copy">
+                            Questions about a post, or a problem worth breaking? I'm always up for a
+                            good conversation.
+                        </p>
+                        <a href="index.html#contact" class="cta-btn primary">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            Get in touch
+                        </a>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img class="logo-img" src="media/logo%20bgr.png" alt="AS logo">
+                    <div class="footer-tagline">aasoni.dev</div>
+                </div>
+                <p class="footer-description">
+                    Building, learning, and documenting cybersecurity,
+                    full-stack development, and solving complex problems.
+                </p>
+                <div class="footer-social">
+									<a target="_blank" href="https://docs.google.com/document/d/1DDPvsWPpRQFjH5OsgPA97iLCEA5vM3JCUU0VigH0ssE/edit?usp=sharing" aria-label="Resume" title="View Resume">
+										<i class="fas fa-file" aria-hidden="true"></i>
+										Resume
+									</a>
+									<a href="https://youtube.com/@aasoni-dev" aria-label="Youtube">
+										<i class="fa-brands fa-youtube" aria-hidden="true"></i>
+									</a>
+									<a href="https://github.com/RuntimeTerror2021" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+										<i class="fab fa-github" aria-hidden="true"></i>
+									</a>
+									<!--                    <a href="https://linkedin.com/in/aasoni" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">-->
+									<!--                        <i class="fab fa-linkedin" aria-hidden="true"></i>-->
+									<!--                    </a>-->
+									<a href="https://www.linkedin.com/in/aasoni/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+										<i class="fab fa-linkedin" aria-hidden="true"></i>
+									</a>
+									<a href="mailto:me@aasoni.dev" aria-label="Email">
+										<i class="fas fa-envelope" aria-hidden="true"></i>
+									</a>
+                </div>
+            </div>
+
+            <div class="footer-links-group">
+							<div class="footer-section">
+								<h4>Quick Links</h4>
+								<ul class="footer-links">
+									<li><a href="index.html#about">About</a></li>
+									<li><a href="index.html#skills">Skills</a></li>
+									<li><a href="index.html#projects">Projects</a></li>
+									<li><a href="blog.html">Blog</a></li>
+									<li><a href="index.html#contact">Contact</a></li>
+								</ul>
+							</div>
+							
+							<div class="footer-section services">
+								<h4>Services</h4>
+								<ul class="footer-links">
+									<li><a href="index.html#contact">Web Development</a></li>
+									<li><a href="index.html#contact">Cybersecurity Consulting</a></li>
+									<li><a href="index.html#contact">System Configuration</a></li>
+									<li><a href="index.html#contact">Custom Scripts</a></li>
+									<li><a href="index.html#contact">Internship/Mentorship</a></li>
+								</ul>
+							</div>
+							
+							<div class="footer-section">
+								<h4>Contact Info</h4>
+								<div class="footer-contact">
+									<p>
+										<i class="fas fa-envelope" aria-hidden="true"></i>
+										<a href="mailto:me@aasoni.dev">me@aasoni.dev</a>
+									</p>
+									<p>
+										<i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+										Chicago, IL
+									</p>
+									<p>
+										<i class="fas fa-clock" aria-hidden="true"></i>
+										Available for projects
+									</p>
+								</div>
+							</div>
+						</div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aaryan Soni. <a style="color: lightblue" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+</button>
+
+<script src="src/blog.js" type="module"></script>
+</body>
+</html>
